@@ -1,10 +1,8 @@
 # Decidability, Cohomological Characterization, and Structural Rigidity of Cyclic Equalizability for $k \ge 3$ Words
 
 > [!IMPORTANT]
-> **Protocol & Novelty Audit Summary (December 7, 2026)**
-> - **Problem Origin**: Introduced by K. Shinagawa and K. Nuida (*FCT 2025*, `arXiv:2507.04916`); explicitly posed for $k = 3$ binary words by G. Fici at the *WORDS 2025 Open Problem Session* (July 1, 2025, p. 41); highlighted as *"the most immediate open problem"* in Section 7 of S. Thongjarast, N. Pasiphol, and S. Ruangwises (*ICTAC 2026*, `arXiv:2604.19504v2`, Oct 19, 2026).
-> - **Prior State of the Art**: Only $k = 2$ was solved: binary $k = 2$ (Shinagawa–Nuida, July 2025), binary $0$-cyclic equalizability for $k = 2$ (Thongjarast, `arXiv:2607.18452`, July 20, 2026), and general-alphabet $k = 2$ (Thongjarast–Pasiphol–Ruangwises, Oct 19, 2026). For $k \ge 3$, neither decidability, nor any characterization, nor even a single non-equalizable equal-weight binary triple was known.
-> - **Novelty Search Scope & Limitations**: Targeted searches conducted Dec 6–7, 2026 across arXiv (`math.CO`, `cs.CR`, `cs.FL`, `cs.DS`), DBLP, ResearchGate, *WORDS 2025*, *IWOCA 2025*, *CCCG 2025*, *FCT 2025*, *ICTAC 2026*, `hexagonmath.org`, and GitHub found no prior solution, preprint, or public claim for $k \ge 3$. *Limitation*: No literature search can establish absolute worldwide originality against private, non-indexed, or unpublished manuscripts.
+> **Research draft.** Section 3 contains a proposed decidability argument for arbitrary finite alphabets and still has proof gaps. The binary counterexample is proved separately in [A shortest counterexample to cyclic equalizability of three binary words](three_binary_words.md).
+> The three-word question appears in [Shinagawa and Nuida, FCT 2025, Section 6](https://arxiv.org/html/2507.04916v1#S6). For related work and the scope of this repository, see the [README](../README.md#related-work).
 
 ---
 
@@ -14,12 +12,12 @@ Let $\Sigma$ be a finite alphabet and let $w_1, \dots, w_k \in \Sigma^n$ be $k \
 $$w_r' := u_0 w_r[0] u_1 w_r[1] \cdots w_r[n-1] u_n \in \Sigma^N \qquad (1 \le r \le k)$$
 are all cyclic shifts of a single word $S \in \Sigma^N$. In card-based cryptography (Shinagawa–Nuida, 2025), cyclic equalizability is equivalent to **perfect information erasure** of the $k$ face-down encodings $w_1, \dots, w_k$ using simultaneous helper-card insertions and a single random cut.
 
-We establish **seven original theorems** resolving the fundamental decidability, algebraic-topological structure, complexity, and combinatorial rigidity of cyclic equalizability for $k \ge 3$:
+The following sections collect the main results and a proposed general decidability argument.
 
-1. **Theorem 1 (Universal Decidability for All $k \ge 2$ and All $\Sigma$)**: For every $k \ge 2$ and $n \ge 1$, there is an explicit computable upper bound $B(n, k)$ such that any $w_1, \dots, w_k \in \Sigma^n$ are cyclically equalizable if and only if they admit a cyclic equalization of length $N \le B(n, k)$. Hence **general $k$-word cyclic equalizability over arbitrary finite alphabets is decidable**.
+1. **Proposed general decidability result (Section 3)**. The proof attempt for a computable witness-length bound over arbitrary finite alphabets remains incomplete.
 2. **Theorem 2 (Exact Cohomological Characterization for Binary $k$-Tuples, All $k \ge 2$)**: Equal-weight binary words $w_1, \dots, w_k \in \{0,1\}^n$ are cyclically equalizable if and only if there exist $(N, P, \delta_2, \dots, \delta_k)$ satisfying two pure linear-algebraic conditions — **(I) Discrete Curl-Free** (group-ring commutativity) and **(II) Coset Balance** — equivalently, an *unconstrained* integer potential $F : \mathbb{Z}_N \to \mathbb{Z}$ with $\Delta_r F = g_r$ (dropping both $\{0,1\}$-valuedness and boundary conditions $F(p_t) = w_1[t]$!). The proof uses a 10-line **Level-Set Coset Separation** construction ($N' \le n N$) that also recovers Shinagawa–Nuida's $k = 2$ and constant-column theorems in five lines.
 3. **Theorem 3 (Explicit Polynomial Length Bound & $\mathbf{NP}$ Membership for Binary $k = 3$)**: Every cyclically equalizable triple $w_1, w_2, w_3 \in \{0,1\}^n$ admits a cyclic equalization of length $N \le 2 n^{12}$ (and $N \le 2 n^{11}$ without constant columns). Consequently, **deciding cyclic equalizability of three binary words lies in $\mathbf{NP}$**.
-4. **Theorem 4 (Negative Resolution of Fici's WORDS 2025 Problem, Infinite Separating Family $T_m$, Classification for $n \le 7$, and Cryptographic Impossibility)**:
+4. **Theorem 4 (Three-Word Binary Counterexample, Infinite Separating Family $T_m$, Classification for $n \le 7$, and Cryptographic Impossibility)**:
    - `(1100, 1010, 0011)` is the unique (up to symmetry) shortest non-equalizable equal-weight binary triple ($n = 4$), impossible for all $N \ge 4$ even over arbitrary extended alphabets $\Sigma \supseteq \{0,1\}$; this directly refutes universality for $k = 3$ and proves card-based information erasure is impossible for `(1100, 1010, 0011)` (in sharp contrast to den Boer's five-card trick `(1001, 1010, 0101)`).
    - For **every** $m \ge 1$, the repeated triple $T_m = ((0011)^m, (0101)^m, (1100)^m)$ of length $4m$ is **not** cyclically equalizable; yet for **every** $m \ge 3$, $T_m$ **does** satisfy the Discrete Curl-Free identity (at $N = 4m, \delta_2 = 4, \delta_3 = 8$), proving unconditionally that **Coset Balance (II) is strictly indispensable** in Theorem 2.
    - Complete exact classification of all $106$ canonical reduced binary triples for $n \in \{3, 4, 5, 6, 7\}$: $68$ literally verified YES, $38$ unbounded-$N$ certified NO.
@@ -65,13 +63,13 @@ A word $S \in \Sigma^N$ satisfies (1)–(2) iff $S$ is constant on every connect
 
 ---
 
-## 3. Universal Decidability for Arbitrary $k \ge 2$ and Arbitrary $\Sigma$
+## 3. Proposed General Decidability for Arbitrary $k \ge 2$ and $\Sigma$
 
-### Theorem 1 (Universal Decidability and Computable Length Bound)
+### Proposed statement (Universal Decidability and Computable Length Bound)
 *For every $k \ge 2$ and $n \ge 1$, there exists an explicit computable constant $B(n, k)$ such that any $k$ words $w_1, \dots, w_k \in \Sigma^n$ over any finite alphabet $\Sigma$ are cyclically equalizable if and only if they admit a cyclic equalization of length $N \le B(n, k)$. In particular, the general $k$-word cyclic equalizability problem over arbitrary finite alphabets is **decidable**.*
 
-### Proof of Theorem 1
-We may assume $w_1, \dots, w_k$ are pairwise distinct (equal words simply share the same offset $\delta_r$) and $k \ge 3$ (the $k = 2$ case is solved with $N \le n^2$ by Thongjarast–Pasiphol–Ruangwises, 2026). Suppose $(w_1, \dots, w_k)$ admits some valid cyclic equalization $(N^*, P^*, \delta^*, S^*)$. By Lemma 2.2, we may assume $g \le n$, where $g = \gcd(N^*, \delta_2^*, \dots, \delta_k^*)$, $N^* = g L^*$, $\delta_r^* = g d_r^*$, and $\gcd(L^*, d_2^*, \dots, d_k^*) = 1$.
+### Proof attempt
+We may assume $w_1, \dots, w_k$ are pairwise distinct (equal words simply share the same offset $\delta_r$) and $k \ge 3$ (the two-word case is characterized by [Thongjarast, Pasiphol, and Ruangwises](https://arxiv.org/abs/2604.19504v2)). Suppose $(w_1, \dots, w_k)$ admits some valid cyclic equalization $(N^*, P^*, \delta^*, S^*)$. By Lemma 2.2, we may assume $g \le n$, where $g = \gcd(N^*, \delta_2^*, \dots, \delta_k^*)$, $N^* = g L^*$, $\delta_r^* = g d_r^*$, and $\gcd(L^*, d_2^*, \dots, d_k^*) = 1$.
 
 Set $d := k - 1$ and $E := (k - 1) n$. Consider the surjective homomorphism $\phi : \mathbb{Z}^d \twoheadrightarrow \mathbb{Z}_{L^*}$, $\phi(u) = \sum_{r=2}^k u_r d_r^* \bmod L^*$, with **relation lattice** $\Lambda^* := \ker(\phi) \subset \mathbb{Z}^d$ of index $[\mathbb{Z}^d : \Lambda^*] = L^*$. Let $\alpha^* := (\delta_2^*/N^*, \dots, \delta_k^*/N^*) \in (0, 1)^d$; then $\Lambda^* = \{u \in \mathbb{Z}^d : u \cdot \alpha^* \in \mathbb{Z}\}$.
 
@@ -255,7 +253,7 @@ $$|A_C| \le \sum_{\ell \in C} |u_{t_{\text{out}}(\ell)} - u_{t_{\text{in}}(\ell)
 
 ---
 
-## 6. Resolution of Fici's WORDS 2025 Problem & Sharpness of Coset Balance
+## 6. The Three-Word Binary Counterexample & Sharpness of Coset Balance
 
 ### Theorem 4 (Infinite Non-Equalizable Family $T_m$ Separating Curl-Free from Coset Balance)
 *For every integer $m \ge 1$, the binary triple*
@@ -299,7 +297,7 @@ $$D_{23}(x) - x^{-4} D_{13}(x) + x^{-8} D_{12}(x) \equiv D_{23}(x) - D_{13}(x) +
    $$0 = \sum_{j=0}^{g_a - 1} \big(\widehat{A}(\pi(j)) - \widehat{a}(j)\big) = \sum_{j=0}^{g_a - 1} \big(\widehat{A}(j) - \widehat{a}(j)\big) = \sum_{j=0}^{g_a - 1} (A_j - a_j) > 0,$$
    a contradiction. $\square$
 
-### Corollary 4.1 (Negative Resolution of Fici's WORDS 2025 Problem & Card-Based Information Erasure Impossibility)
+### Corollary 4.1 (Three-Word Binary Counterexample & Card-Based Information Erasure Impossibility)
 *Setting $m = 1$ in Theorem 4 shows `(1100, 1010, 0011)` is not cyclically equalizable over any alphabet $\Sigma \supseteq \{0, 1\}$. In card-based cryptography, no sequence of simultaneous helper-card insertions (of any length and using any number of distinct card types) followed by a single random cut can erase the information distinguishing the three 4-card states `(1100, 1010, 0011)` — in sharp contrast to den Boer's five-card trick `(1001, 1010, 0101)`.*
 
 ### Complete Classification of Reduced Binary Triples for $n \le 7$

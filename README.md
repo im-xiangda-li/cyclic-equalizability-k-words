@@ -1,23 +1,20 @@
 # Cyclic Equalizability for $k \ge 3$ Words
 
-**Decidability, Cohomological Characterization, Polynomial Bounds, and Structural Rigidity**
+Can several words be made into rotations of one another by inserting the same symbols at the same positions in each word? Shinagawa and Nuida proved that two binary words of the same length and Hamming weight always admit such insertions. They asked whether this remains true for three words. [FCT 2025, Section 6](https://arxiv.org/html/2507.04916v1#S6)
 
-This repository contains the complete mathematical monograph and reproducible independent verification suite resolving the central open problem on **cyclic equalizability of $k \ge 3$ words**, introduced by K. Shinagawa and K. Nuida (*FCT 2025*, `arXiv:2507.04916`), posed for $k = 3$ binary words by G. Fici (*WORDS 2025 Open Problem Session*, July 2025), and highlighted as the primary open direction by S. Thongjarast, N. Pasiphol, and S. Ruangwises (*ICTAC 2026*, `arXiv:2604.19504v2`).
+**The three-word answer is no.** The three length-four words `0011`, `0101`, and `1100` each contain two ones. Every pair can be equalized, but the triple cannot, regardless of the number or type of auxiliary symbols. Length four is minimal. [Read the self-contained proof](paper/three_binary_words.md)
 
-## Main Results
+## Further results
 
-Read the full self-contained proofs in [`paper/cyclic_equalizability_k_words.md`](paper/cyclic_equalizability_k_words.md):
+The [longer research notes](paper/cyclic_equalizability_k_words.md) develop an algebraic characterization for binary tuples, a polynomial witness bound for binary triples, and an exact classification of the reduced binary triples of lengths three through seven. They also discuss restricted insertions and give a length-four quadruple whose three-element subsets can each be equalized.
 
-1. **Theorem 1 (Universal Decidability, All $k \ge 2$ and All $\Sigma$)**: Proves an explicit computable upper bound $N \le B(n, k)$ via successive-minima lattice scale separation, elementary torus grid isoperimetry ($m \ge 2$), and Bézout/Diophantine cylinder compression ($m = 1$), establishing **decidability** of general $k$-word cyclic equalizability over arbitrary finite alphabets.
-2. **Theorem 2 (Exact Cohomological Characterization for Binary $k$-Tuples, All $k \ge 2$)**: Equal-weight binary words $w_1, \dots, w_k \in \{0, 1\}^n$ are cyclically equalizable **if and only if** there exist $(N, P, \delta_2, \dots, \delta_k)$ satisfying **(I) Discrete Curl-Free** and **(II) Coset Balance** — equivalently, an *unconstrained* integer potential $F : \mathbb{Z}_N \to \mathbb{Z}$ with $\Delta_r F = g_r$ — proved via a 10-line **Level-Set Coset Separation** construction ($N' \le n N$).
-3. **Theorem 3 (Explicit Polynomial Length Bound & $\mathbf{NP}$ Membership for Binary $k = 3$)**: Dual hexagonal contour decomposition on the triangulated 2-torus gives $N \le 2 n^{12}$ ($N \le 2 n^{11}$ without constant columns), placing binary 3-word cyclic equalizability in **$\mathbf{NP}$**.
-4. **Theorem 4 (Negative Resolution of Fici's WORDS 2025 Problem, Infinite Separating Family $T_m$, & Classification for $n \le 7$)**:
-   - Proves `(1100, 1010, 0011)` is the unique (up to symmetry) minimal non-equalizable binary triple ($n = 4$), impossible over any extended alphabet $\Sigma \supseteq \{0, 1\}$, yielding card-based information erasure impossibility.
-   - Proves $T_m = ((0011)^m, (0101)^m, (1100)^m)$ is **not** cyclically equalizable for any $m \ge 1$, yet satisfies Discrete Curl-Free identically at $N = 4m, \delta = (4, 8)$ for all $m \ge 3$ — proving Coset Balance is strictly indispensable.
-   - Completely classifies all $106$ canonical reduced binary triples for $n \in \{3, 4, 5, 6, 7\}$ ($68$ literally verified YES, $38$ unbounded-$N$ certified NO).
-5. **Theorem 5 (Complete Characterization & $O(kn)$ Algorithm for $k \ge 3$ Permutations)**: Distinct-letter words ($k \ge 3$) are cyclically equalizable iff, after deleting constant columns, they are cyclic shifts of one another; $n = 3$, `(012, 021, 102)`, is minimal over general alphabets.
-6. **Theorem 6 ($0$-Cyclic Equalizability for Fixed $k$ & Strict Separation)**: Exact circular gap-sum characterization giving a polynomial-time algorithm for fixed $k \ge 2$, and proof that `(000111, 010101, 101010)` is $\{0, 1\}$-CE ($N = 8, S = \texttt{00101101}$) yet **neither $0$-CE nor $1$-CE** for any $N$.
-7. **Theorem 7 (Failure of Helly-3 for $k = 4$)**: `(0011, 0101, 0110, 1010)` is **not** cyclically equalizable for any $N$, while all four of its 3-subsets are cyclically equalizable.
+The proposed decidability argument for arbitrary finite alphabets and $k \ge 3$ still has proof gaps. The length-four counterexample and its proof do not depend on that argument.
+
+## Related work
+
+- Thongjarast, Pasiphol, and Ruangwises characterized equalizability for two words over arbitrary finite alphabets. [arXiv:2604.19504v2](https://arxiv.org/abs/2604.19504v2)
+- Nuida, Shinagawa, and Numata use characteristic-two shift equations in their study of single-cut card protocols. The short proof note includes an example showing what the equations alone can miss. [IACR ePrint 2026/2960](https://eprint.iacr.org/2026/2960)
+- Ikeda and Shinagawa formulated restricted insertion as an integer optimization problem. Kawabe obtained asymptotically sharp bounds for zero-only insertion with two words. [arXiv:2509.17595](https://arxiv.org/abs/2509.17595) · [arXiv:2612.05172](https://arxiv.org/abs/2612.05172)
 
 ## Quick Verification
 
@@ -51,7 +48,8 @@ python3 scripts/verify_levelset_and_ternary.py
 ```text
 .
 ├── paper/
-│   └── cyclic_equalizability_k_words.md   # Full proofs, classification tables, and novelty audit
+│   ├── three_binary_words.md               # Self-contained proof of the length-four counterexample
+│   └── cyclic_equalizability_k_words.md   # Longer research notes, proofs, and classification tables
 ├── scripts/
 │   ├── verify_all_theorems.py             # Independent literal verification of Theorems 2, 4, 6, 7
 │   ├── verify_n3_to_n7_all.cpp            # Exhaustive n = 3..7 YES literal verifier (68 witnesses)
