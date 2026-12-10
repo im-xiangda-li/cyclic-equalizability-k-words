@@ -1,68 +1,54 @@
-# Cyclic Equalizability for $k \ge 3$ Words
+# Cyclic equalizability of binary words
 
-Can several words be made into rotations of one another by inserting the same symbols at the same positions in each word? Shinagawa and Nuida proved that two binary words of the same length and Hamming weight always admit such insertions. They asked whether this remains true for three words. [FCT 2025, Section 6](https://arxiv.org/html/2507.04916v1#S6)
+| Manuscript | Files |
+| --- | --- |
+| **A Shortest Counterexample to Cyclic Equalizability of Three Binary Words** (Xiangda Li, 10 December 2026) | [PDF](paper/shortest-counterexample.pdf) / [LaTeX](paper/shortest-counterexample.tex) |
+| **Two-page discussion draft** (8 December 2026) | [PDF](paper/discussion-draft.pdf) / [LaTeX](paper/discussion-draft.tex) |
+| **Extended research notes** | [Read on GitHub](paper/cyclic_equalizability_k_words.md) |
 
-**The three-word answer is no.** The three length-four words `0011`, `0101`, and `1100` each contain two ones. Every pair can be equalized, but the triple cannot, regardless of the number or type of auxiliary symbols. Length four is minimal. [Read the self-contained proof](paper/three_binary_words.md)
+The PDFs are manuscript drafts. The December 10 version adds the full classification at length four and puts the proof in context with related work.
 
-## Further results
+## The three-word question
 
-The [longer research notes](paper/cyclic_equalizability_k_words.md) develop an algebraic characterization for binary tuples, a polynomial witness bound for binary triples, and an exact classification of the reduced binary triples of lengths three through seven. They also discuss restricted insertions and give a length-four quadruple whose three-element subsets can each be equalized.
+Can several words be turned into rotations of one another by inserting the same letters in the same gaps of each word? Shinagawa and Nuida showed that this is always possible for two equal-length binary words with the same number of ones, and asked about three words. [FCT 2025, Section 6](https://arxiv.org/html/2507.04916v1#S6)
 
-The proposed decidability argument for arbitrary finite alphabets and $k \ge 3$ still has proof gaps. The length-four counterexample and its proof do not depend on that argument.
+The triple `0011`, `0101`, `1100` gives a negative answer. Each pair can be equalized. For the triple, no simultaneous insertion works at any output length, even with auxiliary letters. Four is the smallest possible input length. The manuscript classifies all equal-weight binary triples of length four and shows that the shift equations modulo two can be solvable even when equalization is impossible. [Read the core proof in Markdown](paper/three_binary_words.md)
 
-## Related work
+## Reproduce the examples
 
-- Thongjarast, Pasiphol, and Ruangwises characterized equalizability for two words over arbitrary finite alphabets. [arXiv:2604.19504v2](https://arxiv.org/abs/2604.19504v2)
-- Nuida, Shinagawa, and Numata use characteristic-two shift equations in their study of single-cut card protocols. The short proof note includes an example showing what the equations alone can miss. [IACR ePrint 2026/2960](https://eprint.iacr.org/2026/2960)
-- Ikeda and Shinagawa formulated restricted insertion as an integer optimization problem. Kawabe obtained asymptotically sharp bounds for zero-only insertion with two words. [arXiv:2509.17595](https://arxiv.org/abs/2509.17595) · [arXiv:2612.05172](https://arxiv.org/abs/2612.05172)
+The manuscript's finite checks require Python 3.10 or later and use only the standard library. Run from the repository root.
 
-## Quick Verification
+```sh
+python3 scripts/check_short_examples.py
+```
 
-Requirements: Python 3.10+ (standard library only) and `g++` with C++20 support.
+Use `python` in place of `python3` if that is how Python is installed. The script checks the four symmetry classes, the insertion witnesses, and the modulo-two example. The proof in Section 2 of the manuscript covers all output lengths.
 
-```bash
+The extended research notes include additional results on binary tuples and computational classifications through length seven. Section 3 of those notes contains an incomplete decidability argument for arbitrary finite alphabets. To run the companion verification suite, use Python 3.10+, GNU Make, and a C++20 compiler (`g++` by default).
+
+```sh
 make verify
 ```
 
-Or run individual verifiers directly:
+To rebuild either manuscript with a standard LaTeX installation, run the corresponding command from the repository root.
 
-```bash
-# Literal simultaneous-insertion verification of Theorems 2, 4, 6, 7, Lemma 2.3, and 6-ary N=23 witness
-python3 scripts/verify_all_theorems.py
-
-# Exhaustive literal verification of all 68 canonical reduced binary YES triples for n = 3..7
-g++ -O3 -std=c++20 scripts/verify_n3_to_n7_all.cpp -o build/verify_n3_to_n7_all && ./build/verify_n3_to_n7_all
-
-# Exact rational RREF + Fourier-Motzkin unbounded-N impossibility certificates for all 38 NO triples (n = 4..7)
-python3 scripts/certify_no_unbounded_N.py
-
-# Exhaustive S_3 permutation check (2 YES, 18 NO) and n = 4..6 calg_fail diagnostics
-g++ -O3 -std=c++20 scripts/explore_deep.cpp -o build/explore_deep && ./build/explore_deep
-
-# Ternary range-2 potential construction and Level-Set Coset Separation demo
-python3 scripts/verify_levelset_and_ternary.py
+```sh
+pdflatex -output-directory=paper paper/shortest-counterexample.tex
+pdflatex -output-directory=paper paper/discussion-draft.tex
 ```
 
-## Repository Layout
+Run each command twice to resolve references.
 
-```text
-.
-├── paper/
-│   ├── three_binary_words.md               # Self-contained proof of the length-four counterexample
-│   └── cyclic_equalizability_k_words.md   # Longer research notes, proofs, and classification tables
-├── scripts/
-│   ├── verify_all_theorems.py             # Independent literal verification of Theorems 2, 4, 6, 7
-│   ├── verify_n3_to_n7_all.cpp            # Exhaustive n = 3..7 YES literal verifier (68 witnesses)
-│   ├── certify_no_unbounded_N.py          # Exact rational Fourier-Motzkin NO certifier (38 triples)
-│   ├── explore_deep.cpp                   # S_3 permutation verifier & calg_fail diagnostics
-│   └── verify_levelset_and_ternary.py     # Level-set separation & 10-column ternary range-2 blob
-├── data/
-│   └── n7_no_list.txt                     # The 25 canonical reduced binary NO triples for n = 7
-├── Makefile
-├── LICENSE
-└── README.md
-```
+## Related work
+
+- Thongjarast, Pasiphol, and Ruangwises characterize cyclic equalizability for pairs over finite alphabets using Parikh vectors. [arXiv:2604.19504](https://arxiv.org/abs/2604.19504v2)
+- Nuida, Shinagawa, and Numata use characteristic-two shift equations to study single-cut card protocols. [IACR ePrint 2026/2960](https://eprint.iacr.org/2026/2960)
+- Ikeda and Shinagawa formulate restricted insertion as an integer optimization problem. Thongjarast establishes zero-only equalizability for equal-weight binary pairs, and Kawabe gives asymptotically sharp bounds on the required insertions. [Ikeda and Shinagawa](https://arxiv.org/abs/2509.17595) / [Thongjarast](https://arxiv.org/abs/2607.18452v1) / [Kawabe](https://arxiv.org/abs/2612.05172)
+
+## Citation
+
+Li, Xiangda. *A Shortest Counterexample to Cyclic Equalizability of Three Binary Words*. Manuscript draft, 10 December 2026. [Manuscript](paper/shortest-counterexample.pdf)
 
 ## License
 
-Released under the [MIT License](LICENSE).
+The repository code uses the [MIT License](LICENSE). Copyright 2026 Xiangda Li for the manuscript and discussion draft PDFs and their LaTeX sources.

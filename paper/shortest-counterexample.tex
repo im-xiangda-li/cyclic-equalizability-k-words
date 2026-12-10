@@ -1,0 +1,230 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newcommand{\word}[1]{\texttt{#1}}
+\newcommand{\Z}{\mathbb Z}
+
+\title{A Shortest Counterexample to Cyclic Equalizability of Three Binary Words}
+\author{Xiangda Li}
+\date{10 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Shinagawa and Nuida asked whether three binary words of equal length and
+Hamming weight can fail to be cyclically equalizable. The three words
+\(\word{0011},\word{0101},\word{1100}\) give such a counterexample. We prove
+the obstruction for all output lengths and even when auxiliary letters
+are allowed. Length four is minimal, and we classify all equal-weight
+triples at that length. We also give a pair of triples
+showing that the necessary shift equations over \(\mathbb F_2\) can be
+solvable for a non-equalizable triple.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Cyclic equalizability, combinatorics on words, simultaneous insertion, card-based cryptography.
+
+\section{Simultaneous insertion}
+Let \(\Sigma\) be an alphabet containing \(0\) and \(1\).
+A tuple of words \(w_1,\ldots,w_k\) of length \(n\) is
+\emph{cyclically equalizable} over \(\Sigma\) if there are common words
+\(u_0,\ldots,u_n\in\Sigma^*\) such that the expanded words
+\(u_0w_i[0]u_1w_i[1]\cdots w_i[n-1]u_n\) are cyclic rotations of
+each other. Every sequence of simultaneous insertions has this form:
+each inserted letter lies in a common gap between consecutive original
+positions, or before the first or after the last one.
+
+For two binary words, equal Hamming weight suffices for cyclic
+equalizability by Shinagawa and Nuida~\cite{sn}. They ask in
+Section~6 whether this remains true for three words. Their example for
+insertions restricted to \(0\) leaves the unrestricted question open.
+For pairs, Thongjarast, Pasiphol, and Ruangwises~\cite{tpr} extend the
+characterization to arbitrary finite alphabets using equality of Parikh
+vectors. Thongjarast~\cite{th} shows that inserting only zeros suffices
+for equal-weight binary pairs.
+Nuida, Shinagawa, and Numata~\cite[Section~2.2 and Lemma~2]{nsn} use
+commuting polynomial shifts over \(\mathbb F_2\) to rule out certain
+four-row configurations in single-cut full-open protocols. For the
+three-word question, we keep the signs in the shift differences over
+the integers. Section~4 shows that the two characteristic-two shift
+equations for our triple are in fact solvable.
+
+\section{The counterexample}
+\begin{theorem}
+The words \(\word{0011},\word{0101},\word{1100}\) are not cyclically
+equalizable over any alphabet containing \(0,1\). This is a shortest
+counterexample among equal-weight, equal-length binary triples.
+\end{theorem}
+
+\begin{proof}
+Assume a simultaneous insertion gives three expanded words of length
+\(N\). Write \(p_0<p_1<p_2<p_3\) for the common positions of their
+original letters in \(\{0,\ldots,N-1\}\). On \(\Z/N\Z\), let \(F\)
+be the indicator of the letter \(1\) in the first expanded word. Let
+\(d\) and \(b\) be shifts so that \(F(j+d)\) and \(F(j+b)\) describe the
+indicators of \(1\) in the second and third expanded words.
+Write \(\delta_x\) for the indicator of the single position \(x\).
+Since all inserted letters are common,
+\[
+\begin{aligned}
+g_2(j)&:=F(j+d)-F(j)
+       =(\delta_{p_1}-\delta_{p_2})(j),\\
+g_3(j)&:=F(j+b)-F(j)
+       =(\delta_{p_0}+\delta_{p_1}-\delta_{p_2}-\delta_{p_3})(j).
+\end{aligned}
+\]
+In particular \(d\ne 0\) in \(\Z/N\Z\). Computing \(F(j+b+d)-F(j)\)
+in the two shift orders yields
+\(g_3(j)-g_2(j)-g_3(j+d)+g_2(j+b)=0\).
+Equating the resulting positive and negative terms as multisets gives
+\[
+ \{p_0,\ p_2-d,\ p_3-d,\ p_1-b\}_{\mathrm{multi}}
+ =
+ \{p_3,\ p_0-d,\ p_1-d,\ p_2-b\}_{\mathrm{multi}} .
+\]
+The two positive terms \(p_2-d,p_3-d\) are distinct from both
+negative terms \(p_0-d,p_1-d\). They must therefore match \(p_3,p_2-b\),
+leaving \(p_0,p_1-b\) to match \(p_0-d,p_1-d\). In particular,
+\(p_3\in\{p_2-d,p_3-d\}\) and \(p_0\in\{p_0-d,p_1-d\}\).
+Since \(d\ne 0\), we get \(p_3+d=p_2\) and \(p_0+d=p_1\) modulo \(N\).
+This makes the positive integer
+\((p_1-p_0)+(p_3-p_2)\) a multiple of \(N\), though it is at most
+\(p_3-p_0<N\). The use of the indicator of \(1\) makes the same
+argument valid when other inserted letters are allowed.
+
+For \(n\le 3\), an equal-weight collection of binary words consists
+either of identical constant words or of words with a unique \(0\) or
+a unique \(1\) in each word. In both cases all words are already
+rotations of each other.
+\end{proof}
+
+If the expanded words are exposed after a uniformly random cut, the
+distribution for each input is uniform on its rotation orbit. Distinct
+orbits are disjoint. Hence the counterexample also gives three card
+encodings whose distinction cannot be erased by common helper-card
+insertions followed by one random cut and a full reveal, in the model
+of Shinagawa and Nuida~\cite[Section~5.1]{sn}.
+
+\section{Classification at length four}
+
+\begin{theorem}
+Among triples of equal-weight binary words of length four, the only
+non-equalizable triples are obtained from
+\((\word{0011},\word{0101},\word{1100})\) by reordering the words,
+rotating all columns together, and complementing all bits.
+\end{theorem}
+
+\begin{proof}
+Global complementation preserves equalizability by applying the same
+exchange of symbols to the inserted letters. A common rotation of the
+original columns preserves it as well. Given an equalization, rotate
+each expanded word to the same original column. The cyclic order of the
+gaps is rotated with the columns, and the gap crossing the old linear
+boundary contains the concatenation of the original final and initial
+insertion words. Reordering the words also preserves equalizability.
+
+A triple with a repeated word reduces to a pair, so the two-word
+theorem of Shinagawa and Nuida~\cite{sn} applies. At weight other than
+two the words are already rotations. At weight two the available words
+are the alternating words \(\word{0101},\word{1010}\) and the four
+rotations of the block word \(\word{0011}\). A common rotation by two
+columns followed by complementation fixes all four block words and
+exchanges the two alternating words.
+
+If a triple uses no alternating words, its three block words are already
+rotations. With two alternating words, the block word can be rotated to
+\(\word{0011}\). With one alternating word, the two block words are either
+neighbors or opposites in the order obtained by rotating the block word
+one column at a time. A common rotation puts the block pair in the
+form \(\{\word{0011},\word{0110}\}\) or
+\(\{\word{0011},\word{1100}\}\). Use the preceding symmetry to take the
+alternating word to be \(\word{0101}\). The opposite case is exactly
+the counterexample. The other cases have these witnesses.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+Input triple & Common insertion & Expanded words\\
+\hline
+\word{0011}, \word{0101}, \word{1010} &
+  0 after the third letter & \word{00101}, \word{01001}, \word{10100}\\
+\word{0011}, \word{0101}, \word{0110} &
+  0 after each of letters 2 and 3 &
+  \word{000101}, \word{010001}, \word{010100}
+\end{tabular}
+\end{center}
+
+Each row consists of three rotations of its first expanded word.
+\end{proof}
+
+In particular, the triple \(\word{1001},\word{1010},\word{1100}\) from
+Shinagawa and Nuida~\cite[Section~6]{sn} is equalizable by inserting
+a \(1\) after each of letters 2 and 3. This follows by complementing
+the second witness in the table and reordering the words.
+
+\section{The characteristic-two shift equations}
+
+\begin{proposition}
+Modulo \(2\), solvability of the two shift equations alone does not
+imply cyclic equalizability.
+\end{proposition}
+\begin{proof}
+The triples
+\((\word{0011},\word{0101},\word{1100})\) and
+\((\word{1010},\word{1100},\word{0101})\) have the same coordinatewise
+XOR differences from the first word, namely \(\word{0110}\) and
+\(\word{1111}\).
+In the second triple, insert a \(1\) between the third and fourth
+original letters. The resulting words are
+\(\word{10110},\word{11010},\word{01011}\).
+The last two are left rotations of the first by two and four
+positions. Thus the first expanded word solves both shift equations
+over \(\mathbb F_2\) for \(N=5\), original positions \(0,1,2,4\), and
+these two shifts. The XOR differences are identical for the first
+triple at those positions, so the same function solves its equations
+over \(\mathbb F_2\). The theorem shows that the first triple fails
+cyclic equalizability.
+\end{proof}
+
+\section*{AI disclosure}
+Google Antigravity assisted with computational exploration, finding
+candidate proofs, and developing formalizations in the underlying
+project. This work informed the counterexample proof in Section~2
+and the comparison in Section~4. OpenAI Codex assisted with checking
+and drafting the proof, constructing and checking the length-four
+classification in Section~3, and preparing the manuscript.
+
+\noindent\textbf{Companion note.}
+The signed-shift proof is also available in the project's
+\href{https://github.com/im-xiangda-li/cyclic-equalizability-k-words/blob/268747989fb1fb8d6e5f7be6bc73c3cb0bd3c38d/paper/three_binary_words.md}{public repository}.
+
+\begin{thebibliography}{9}
+\bibitem{sn}
+K. Shinagawa and K. Nuida.
+\newblock Cyclic Equalizability of Words and Its Application to Card-Based Cryptography.
+\newblock In A.~Je\.{z} and J.~Otop (eds.), \emph{Fundamentals of
+Computation Theory (FCT 2025)}, LNCS 16106, Springer, Cham,
+pp.\ 406--419 (2026).
+\href{https://doi.org/10.1007/978-3-032-04700-7_30}{DOI:
+10.1007/978-3-032-04700-7\_30}. See Section~6 of
+\href{https://arxiv.org/html/2507.04916v1}{arXiv:2507.04916v1}.
+
+\bibitem{tpr}
+S. Thongjarast, S. Pasiphol, and S. Ruangwises.
+\newblock Cyclic Equalizability Characterized by Parikh Vectors.
+\newblock \href{https://arxiv.org/abs/2604.19504v2}{arXiv:2604.19504v2}, 2026.
+
+\bibitem{th}
+S. Thongjarast.
+\newblock 0-Cyclic Equalizability of Binary Words Characterized by Hamming Weight.
+\newblock \href{https://arxiv.org/abs/2607.18452v1}{arXiv:2607.18452v1}, 2026.
+
+\bibitem{nsn}
+K. Nuida, K. Shinagawa, and Y. Numata.
+\newblock Impossibility Results for Single-Cut Full-Open Card-Based Protocols with Any Number of Cards.
+\newblock Cryptology ePrint Archive, Paper 2026/2960,
+\href{https://eprint.iacr.org/2026/2960}{eprint.iacr.org/2026/2960}, 2026.
+\end{thebibliography}
+\end{document}
